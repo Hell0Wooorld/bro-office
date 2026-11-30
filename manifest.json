@@ -1,0 +1,16 @@
+{
+  "name": "브로 오피스 · Bro Office",
+  "short_name": "브로 오피스",
+  "description": "조태완 님 전용 AI 비서실 현황판 — 블로그·스레드·포인트 현황",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4ff",
+  "theme_color": "#efe9ff",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

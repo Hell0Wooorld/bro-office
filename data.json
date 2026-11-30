@@ -1,0 +1,121 @@
+{
+  "office": "Bro Office",
+  "live_date": "2026.12.01",
+  "updated": "2026.12.01 01:20",
+  "hero": {
+    "image": "assets/bro-office-hero.jpg",
+    "bubble": "오늘도 열일 중! 블로그·스레드·포인트 현황 모아뒀어요."
+  },
+  "kpis": [
+    { "label": "가동 채널", "value": "4", "unit": "곳", "sub": "블로그 2 · 스레드 · 포인트", "tone": "lilac" },
+    { "label": "최근 발행 글", "value": "4", "unit": "편", "sub": "11.30 하루 · 테크픽 2 · 테크노트 2", "tone": "mint" },
+    { "label": "네이버페이 포인트", "value": "3,386", "unit": "원", "sub": "오늘 +228원 적립", "tone": "peach" },
+    { "label": "자동 예약", "value": "4", "unit": "건", "sub": "가동 중", "tone": "sky" }
+  ],
+  "channels": [
+    {
+      "type": "feed",
+      "icon": "📱",
+      "name": "가성비 테크픽",
+      "subtitle": "블로그스팟 · 알리 · 쿠팡 리뷰",
+      "tone": "lilac",
+      "items": [
+        {
+          "title": "미지아 휴대용 핸드헬드 진공청소기 13,000Pa",
+          "meta": "알리익스프레스 · 11.30",
+          "url": "https://value-techpick.blogspot.com/2026/11/mijia-portable-vacuum-13000pa-review.html"
+        },
+        {
+          "title": "LG전자 2026 그램북 AI 15 코어 Ultra5 15U50U-GR5CK",
+          "meta": "쿠팡 · 11.30",
+          "url": "https://value-techpick.blogspot.com/2026/11/lg-grambook-ai15-ultra5-8gb-256gb-review.html"
+        }
+      ],
+      "link": "https://value-techpick.blogspot.com"
+    },
+    {
+      "type": "feed",
+      "icon": "📓",
+      "name": "테크 노트",
+      "subtitle": "네이버 블로그 · IT·가성비·AI",
+      "tone": "mint",
+      "items": [
+        {
+          "title": "한일의료기 탄소열선 고급 전기요 HL-D205(25)",
+          "meta": "쿠팡 · 11.30",
+          "url": "https://blog.naver.com/lovely_gaye/224497547919"
+        },
+        {
+          "title": "리닝 RED HARE 9 레이싱 러닝화 ARPW003",
+          "meta": "알리익스프레스 · 11.30",
+          "url": "https://blog.naver.com/lovely_gaye/224497722755"
+        }
+      ],
+      "link": "https://blog.naver.com/lovely_gaye"
+    },
+    {
+      "type": "feed",
+      "icon": "🧵",
+      "name": "스레드",
+      "subtitle": "@shalomallday · 글 4편 홍보",
+      "tone": "sky",
+      "items": [
+        {
+          "title": "미지아 진공청소기 13,000Pa 후기",
+          "meta": "11.30 게시",
+          "url": "https://www.threads.com/@shalomallday/post/DgVOwCynYZY"
+        },
+        {
+          "title": "LG 그램북 AI 15 가성비 체크",
+          "meta": "11.30 게시",
+          "url": "https://www.threads.com/@shalomallday/post/DgV-ovEEkqw"
+        },
+        {
+          "title": "한일의료기 전기요 HL-D205(25)",
+          "meta": "11.30 게시",
+          "url": "https://www.threads.com/@shalomallday/post/DgVP2_CnZmj"
+        },
+        {
+          "title": "리닝 RED HARE 9 러닝화",
+          "meta": "11.30 게시",
+          "url": "https://www.threads.com/@shalomallday/post/DgV-x-ZEm-y"
+        }
+      ],
+      "link": "https://www.threads.com/@shalomallday"
+    },
+    {
+      "type": "points",
+      "icon": "🪙",
+      "name": "네이버페이 & 자동 예약",
+      "subtitle": "포인트 적립 · 예약 작업",
+      "tone": "peach",
+      "points": { "balance": "3,386원", "today": "+228원" },
+      "automations": [
+        {
+          "time": "매일 06:00",
+          "title": "블로그 2곳 4편 + 스레드 4건 발행",
+          "note": "가성비 테크픽 · 테크 노트"
+        },
+        {
+          "time": "매일 08:30",
+          "title": "네이버페이 무료 포인트 적립",
+          "note": "N클릭 · 출석 · 무료 퀴즈"
+        },
+        {
+          "time": "12.06 09:00",
+          "title": "구독 자동 갱신 하루 전 알림",
+          "note": "유지·해지 선택 카드 전달"
+        },
+        {
+          "time": "12.09 23:59",
+          "title": "구독 취소 대행 예약",
+          "note": "결제 전날 자동 취소"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "note": "공개된 글·게시물 링크와 작업 현황만 담았어요. 개인정보는 표시하지 않습니다.",
+    "stamp": "마지막 갱신 2026.12.01 01:20"
+  }
+}
