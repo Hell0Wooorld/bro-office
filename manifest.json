@@ -1,16 +1,26 @@
 {
   "name": "브로 오피스 · Bro Office",
   "short_name": "브로 오피스",
-  "description": "나만의 AI 비서실 '브로 오피스' 현황판 — 블로그·스레드·포인트 현황",
+  "description": "나만의 AI 비서실 '브로 오피스' 실시간 트래커 — 앱 심사·블로그·스레드·리워드 현황",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f4ff",
-  "theme_color": "#efe9ff",
+  "background_color": "#f4f2fb",
+  "theme_color": "#8b6cf0",
   "lang": "ko",
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
