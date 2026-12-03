@@ -6,7 +6,15 @@
 - `index.html` — 화면 (벤토 그리드 · 상태 필 배지 · 탭 필터 / 모바일 우선, 최대 480px)
 - `data.json` — 표시 데이터 (이 파일만 갱신하면 화면이 바뀝니다)
 - `manifest.json` — 홈 화면 추가(PWA) 설정
+- `sw.js` — 서비스 워커 (`data.json`은 network-only, 화면은 network-first)
 - `assets/` — 히어로 일러스트와 앱 아이콘
+
+## 🔄 업데이트 버튼
+
+헤더 오른쪽 `🔄 업데이트` 버튼을 누르면 `data.json?t=<timestamp>`를 `cache: 'no-store'`로
+다시 받아 화면 전체를 즉시 다시 그리고, 버튼이 잠깐 돌아가며 `방금 업데이트됨 · HH:MM:SS`를
+표시합니다. 앱/탭으로 돌아올 때(`visibilitychange`)도 15초 스로틀을 두고 조용히 한 번 확인하고,
+내용이 바뀌었을 때만 다시 그립니다. 배포 직후 새 내용이 안 보이면 버튼을 한 번 눌러 주세요.
 
 ## data.json 구조
 

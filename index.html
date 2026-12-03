@@ -83,8 +83,28 @@
   .dot{width:6px;height:6px;border-radius:50%;background:#7c53ee;position:relative}
   .dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid #7c53ee;opacity:.45;animation:ping 2.6s ease-out infinite}
   @keyframes ping{0%{transform:scale(.6);opacity:.5}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
-  .livebar .stamp{font-size:9.5px;color:#b0a8c6;font-weight:600}
+  .livebar .stamp{font-size:9.5px;color:#b0a8c6;font-weight:600;transition:color .2s ease}
+  .livebar .stamp.upd{color:#1d8a71;font-weight:800}
   @media (prefers-reduced-motion: reduce){.dot::after{animation:none}}
+
+  /* refresh */
+  .top-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .refresh{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+    border:1px solid #ded3fb;background:#fff;color:#5b3fc0;
+    font:inherit;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+    padding:7px 10px;border-radius:999px;cursor:pointer;
+    box-shadow:0 4px 12px rgba(88,60,170,.10);
+    transition:transform .16s ease, background .16s ease, opacity .16s ease;
+  }
+  .refresh:hover{background:#f8f5ff}
+  .refresh:active{transform:scale(.96)}
+  .refresh .ico{display:inline-block;font-size:12px;line-height:1}
+  .refresh[aria-busy="true"]{opacity:.72;cursor:progress}
+  .refresh[aria-busy="true"] .ico{animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.refresh[aria-busy="true"] .ico{animation:none}}
+  @media (max-width:360px){.refresh .lbl{display:none}}
 
   /* tabs */
   .tabs{
@@ -247,9 +267,14 @@
         <span class="glyph">ㅇ</span>
         <span>Bro Office<small>LIVE TRACKER</small></span>
       </div>
-      <div class="livebar">
-        <div class="live"><span class="dot"></span>LIVE · <span id="live-date">2026.12.01</span></div>
-        <div class="stamp" id="live-stamp">갱신 중…</div>
+      <div class="top-right">
+        <div class="livebar">
+          <div class="live"><span class="dot"></span>LIVE · <span id="live-date">2026.12.03</span></div>
+          <div class="stamp" id="live-stamp" aria-live="polite">갱신 중…</div>
+        </div>
+        <button class="refresh" id="refresh" type="button" aria-label="최신 현황으로 업데이트" title="최신 현황으로 업데이트">
+          <span class="ico" aria-hidden="true">🔄</span><span class="lbl">업데이트</span>
+        </button>
       </div>
     </header>
 
@@ -364,6 +389,11 @@
         card.appendChild(cs);
       }
       if (c.note) card.appendChild(el('div', 'note', c.note));
+      if (c.link) {
+        var tlink = el('a', 'linkrow', c.link.label + ' ›');
+        tlink.href = c.link.url; tlink.target = '_blank'; tlink.rel = 'noopener noreferrer';
+        card.appendChild(tlink);
+      }
     }
 
     if (c.kind === 'posts') {
@@ -488,72 +518,136 @@
       b.setAttribute('data-filter', f.id);
       var n = f.id === 'all' ? cards.length : cards.filter(function (c) { return c.tag === f.id; }).length;
       b.appendChild(el('span', 'n', String(n)));
-      b.addEventListener('click', function () {
-        Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (t) {
-          t.setAttribute('aria-selected', String(t === b));
-        });
-        var cards = document.querySelectorAll('#app .card[data-tag]');
-        Array.prototype.forEach.call(cards, function (c) {
-          var show = f.id === 'all' || c.getAttribute('data-tag') === f.id;
-          c.classList.toggle('hide', !show);
-        });
-      });
+      b.addEventListener('click', function () { applyFilter(f.id); });
       nav.appendChild(b);
     });
   }
 
-  fetch('data.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (d) {
-      var meta = d.meta || {};
-      document.getElementById('live-date').textContent = meta.live_date || '';
-      document.getElementById('live-stamp').textContent = '업데이트 ' + (meta.updated || '').replace('2026.', '.');
-      document.title = '브로 오피스 · ' + (meta.live_date || '');
+  /* ---------- 실시간 업데이트 ---------- */
+  var activeFilter = 'all';
+  var lastKey = null;
+  var lastFetchAt = 0;
 
-      var app = document.getElementById('app');
-      app.textContent = '';
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmmss() {
+    var d = new Date();
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function setStamp(text, ok) {
+    var s = document.getElementById('live-stamp');
+    if (!s) return;
+    s.textContent = text;
+    s.classList.toggle('upd', !!ok);
+  }
 
-      var heroWrap = el('div', 'bento');
-      heroWrap.appendChild(renderHero(d.hero));
-      app.appendChild(heroWrap);
-
-      app.appendChild(renderKpis(d.kpis || []));
-
-      renderTabs(d.filters || [{ id: 'all', label: '전체' }], d.cards || []);
-
-      var grid = el('div', 'bento');
-      (d.cards || []).forEach(function (c, i) { grid.appendChild(renderCard(c, i)); });
-      app.appendChild(grid);
-
-      // hero follows the tab too
-      var heroCard = heroWrap.querySelector('.card');
-      Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function (t) {
-        t.addEventListener('click', function () {
-          var id = t.getAttribute('data-filter');
-          heroCard.classList.toggle('hide', !(id === 'all'));
-        });
-      });
-
-      // animate progress bars after paint
-      requestAnimationFrame(function () {
-        Array.prototype.forEach.call(document.querySelectorAll('.bar-fill'), function (f) {
-          f.style.width = f.getAttribute('data-w') || '0%';
-        });
-      });
-
-      var foot = document.getElementById('foot');
-      foot.textContent = '';
-      foot.appendChild(el('div', 'foot-note', d.footer.note));
-      foot.appendChild(el('div', 'foot-stamp', d.footer.stamp));
-    })
-    .catch(function (err) {
-      var app = document.getElementById('app');
-      app.textContent = '';
-      var box = el('div', 'bento');
-      box.appendChild(el('div', 'card fallback', '현황 데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'));
-      app.appendChild(box);
-      console.error(err);
+  function applyFilter(id) {
+    activeFilter = id || 'all';
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function (t) {
+      t.setAttribute('aria-selected', String(t.getAttribute('data-filter') === activeFilter));
     });
+    var heroCard = document.querySelector('#app .hero-card');
+    if (heroCard) heroCard.classList.toggle('hide', activeFilter !== 'all');
+    Array.prototype.forEach.call(document.querySelectorAll('#app .card[data-tag]'), function (c) {
+      var show = activeFilter === 'all' || c.getAttribute('data-tag') === activeFilter;
+      c.classList.toggle('hide', !show);
+    });
+  }
+
+  function paint(d) {
+    var meta = d.meta || {};
+    document.getElementById('live-date').textContent = meta.live_date || '';
+    document.title = '브로 오피스 · ' + (meta.live_date || '');
+    setStamp('업데이트 ' + (meta.updated || ''), false);
+
+    var app = document.getElementById('app');
+    app.textContent = '';
+
+    var heroWrap = el('div', 'bento');
+    heroWrap.appendChild(renderHero(d.hero));
+    app.appendChild(heroWrap);
+
+    app.appendChild(renderKpis(d.kpis || []));
+
+    renderTabs(d.filters || [{ id: 'all', label: '전체' }], d.cards || []);
+
+    var grid = el('div', 'bento');
+    (d.cards || []).forEach(function (c, i) { grid.appendChild(renderCard(c, i)); });
+    app.appendChild(grid);
+
+    applyFilter(activeFilter);
+
+    // animate progress bars after paint
+    requestAnimationFrame(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.bar-fill'), function (f) {
+        f.style.width = f.getAttribute('data-w') || '0%';
+      });
+    });
+
+    var foot = document.getElementById('foot');
+    foot.textContent = '';
+    foot.appendChild(el('div', 'foot-note', d.footer.note));
+    foot.appendChild(el('div', 'foot-stamp', d.footer.stamp));
+  }
+
+  function loadData(opts) {
+    opts = opts || {};
+    var btn = document.getElementById('refresh');
+    lastFetchAt = Date.now();
+    if (opts.user && btn) {
+      btn.setAttribute('aria-busy', 'true');
+      setStamp('불러오는 중…', false);
+    }
+    fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (txt) {
+        var key = txt.length + ':' + txt.slice(0, 240);
+        if (opts.silent && key === lastKey) {
+          setStamp('최신 상태 · ' + hhmmss(), true);
+          return;
+        }
+        lastKey = key;
+        paint(JSON.parse(txt));
+        if (opts.user) setStamp('방금 업데이트됨 · ' + hhmmss(), true);
+        else if (opts.silent) setStamp('새 소식 반영 · ' + hhmmss(), true);
+      })
+      .catch(function (err) {
+        console.error(err);
+        if (opts.silent) return;
+        if (opts.user) {
+          setStamp('업데이트 실패 · ' + hhmmss(), false);
+          return;
+        }
+        var app = document.getElementById('app');
+        app.textContent = '';
+        var box = el('div', 'bento');
+        box.appendChild(el('div', 'card fallback', '현황 데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'));
+        app.appendChild(box);
+      })
+      .then(function () {
+        if (btn) btn.removeAttribute('aria-busy');
+      });
+  }
+
+  var refreshBtn = document.getElementById('refresh');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', function () { loadData({ user: true }); });
+  }
+
+  // 앱·탭으로 돌아오면 조용히 최신 data.json 확인 (15초 스로틀)
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    if (Date.now() - lastFetchAt < 15000) return;
+    loadData({ silent: true });
+  });
+
+  // 서비스 워커 (없거나 막혀도 화면은 그대로 동작)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  loadData({});
 })();
 </script>
 </body>
