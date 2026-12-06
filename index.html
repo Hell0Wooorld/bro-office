@@ -554,8 +554,8 @@
     var then = new Date(Number(d[0]), Number(d[1]) - 1, Number(d[2]), Number(t[0]), Number(t[1])).getTime();
     if (isNaN(then)) return '';
     var mins = Math.floor((Date.now() - then) / 60000);
-    if (!(mins >= 0)) return '';
-    if (mins < 2) return '방금 전';
+    if (mins < -10) return '';
+    if (mins < 3) return '방금 전';
     if (mins < 60) return mins + '분 전';
     if (mins < 1440) return Math.floor(mins / 60) + '시간 전';
     return Math.floor(mins / 1440) + '일 전';
