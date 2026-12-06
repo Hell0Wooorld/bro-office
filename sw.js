@@ -4,7 +4,7 @@
  * - 그 밖의 정적 파일(아이콘·이미지)은 캐시 우선.
  * 파일을 바꿀 때는 아래 CACHE 이름의 v 번호를 올린다.
  */
-const CACHE = 'bro-office-v4';
+const CACHE = 'bro-office-v5';
 const SHELL = ['./', './index.html', './manifest.json', './assets/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -40,7 +40,8 @@ self.addEventListener('fetch', (event) => {
   // 페이지 이동은 network-first (오프라인일 때만 캐시된 화면)
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      // 화면(HTML)은 브라우저 HTTP 캐시도 건너뛰고 항상 새로 받는다.
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
