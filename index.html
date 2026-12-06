@@ -566,6 +566,14 @@
     return Math.floor(mins / 1440) + '일 전';
   }
   function isStale(stamp) { return ageText(stamp).indexOf('일 전') > -1; }
+  var flashTimer = null;
+  function flashStamp(text, ok) {
+    setStamp(text, ok, false);
+    if (flashTimer) clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () {
+      setStamp(dataLabel(), !isStale(dataUpdated), isStale(dataUpdated));
+    }, 6000);
+  }
   function shortStamp(stamp) {
     var txt = String(stamp || '-');
     var y = String(new Date().getFullYear()) + '.';
@@ -641,7 +649,7 @@
         var changed = key !== lastKey;
         if (!changed) {
           if (opts.user) {
-            setStamp('이미 최신 · ' + shortStamp(dataUpdated) + ' (' + hhmm() + ' 확인)', !isStale(dataUpdated), isStale(dataUpdated));
+            flashStamp('이미 최신 · ' + shortStamp(dataUpdated) + ' (' + hhmm() + ' 확인)', !isStale(dataUpdated));
           } else if (opts.silent) {
             setStamp('최신 상태 · ' + hhmmss(), true);
           }
@@ -649,7 +657,7 @@
         }
         lastKey = key;
         paint(JSON.parse(txt));
-        if (opts.user) setStamp('새 현황 반영 · ' + shortStamp(dataUpdated) + ' (' + hhmmss() + ')', true);
+        if (opts.user) flashStamp('새 현황 반영 · ' + shortStamp(dataUpdated) + ' (' + hhmm() + ')', true);
         else if (opts.silent) setStamp('새 소식 반영 · ' + hhmmss(), true);
       })
       .catch(function (err) {
