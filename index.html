@@ -106,6 +106,7 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion: reduce){.refresh[aria-busy="true"] .ico{animation:none}}
   @media (max-width:360px){.refresh .lbl{display:none}}
+  @media (max-width:420px){.livebar .stamp{font-size:8.6px;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 
   /* tabs */
   .tabs{
@@ -530,6 +531,10 @@
   var lastFetchAt = 0;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmm() {
+    var d = new Date();
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
   function hhmmss() {
     var d = new Date();
     return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
@@ -636,7 +641,7 @@
         var changed = key !== lastKey;
         if (!changed) {
           if (opts.user) {
-            setStamp('이미 최신 · ' + shortStamp(dataUpdated) + ' (' + hhmmss() + ' 확인)', !isStale(dataUpdated), isStale(dataUpdated));
+            setStamp('이미 최신 · ' + shortStamp(dataUpdated) + ' (' + hhmm() + ' 확인)', !isStale(dataUpdated), isStale(dataUpdated));
           } else if (opts.silent) {
             setStamp('최신 상태 · ' + hhmmss(), true);
           }
