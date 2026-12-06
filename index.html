@@ -693,7 +693,9 @@
   // 서비스 워커 (없거나 막혀도 화면은 그대로 동작)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js')
+        .then(function (reg) { reg.update().catch(function () {}); })
+        .catch(function () {});
     });
   }
 
