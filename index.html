@@ -542,13 +542,17 @@
     s.classList.toggle('stale', !!stale);
   }
 
-  // data.json 의 meta.updated("2026.12.06 10:30")를 "35분 전"처럼 보여 준다.
+  // data.json 의 meta.updated("2026.12.06 10:40")를 "35분 전"처럼 보여 준다.
   var dataUpdated = '';
   function ageText(stamp) {
-    if (!stamp) return '';
-    var m = String(stamp).match(/(\d{4})\.(\d{2})\.(\d{2})\s+(\d{2}):(\d{2})/);
-    if (!m) return '';
-    var then = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime();
+    var txt = String(stamp || '').trim();
+    var sp = txt.indexOf(' ');
+    if (sp < 0) return '';
+    var d = txt.slice(0, sp).split('.');
+    var t = txt.slice(sp + 1).split(':');
+    if (d.length < 3 || t.length < 2) return '';
+    var then = new Date(Number(d[0]), Number(d[1]) - 1, Number(d[2]), Number(t[0]), Number(t[1])).getTime();
+    if (isNaN(then)) return '';
     var mins = Math.floor((Date.now() - then) / 60000);
     if (!(mins >= 0)) return '';
     if (mins < 2) return '방금 전';
@@ -558,8 +562,9 @@
   }
   function isStale(stamp) { return ageText(stamp).indexOf('일 전') > -1; }
   function shortStamp(stamp) {
-    var y = new Date().getFullYear();
-    return String(stamp || '-').replace(new RegExp('^' + y + '\\.'), '');
+    var txt = String(stamp || '-');
+    var y = String(new Date().getFullYear()) + '.';
+    return txt.indexOf(y) === 0 ? txt.slice(y.length) : txt;
   }
   function dataLabel() {
     var age = ageText(dataUpdated);
