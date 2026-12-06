@@ -4,7 +4,7 @@
  * - 그 밖의 정적 파일(아이콘·이미지)은 캐시 우선.
  * 파일을 바꿀 때는 아래 CACHE 이름의 v 번호를 올린다.
  */
-const CACHE = 'bro-office-v3';
+const CACHE = 'bro-office-v4';
 const SHELL = ['./', './index.html', './manifest.json', './assets/icon-192.png'];
 
 self.addEventListener('install', (event) => {

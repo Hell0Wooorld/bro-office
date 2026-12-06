@@ -2,8 +2,8 @@
   "meta": {
     "title": "Bro Office",
     "subtitle": "브로 오피스 · 실시간 트래커",
-    "live_date": "2026.12.03",
-    "updated": "2026.12.03 14:56",
+    "live_date": "2026.12.06",
+    "updated": "2026.12.06 10:40",
     "timezone": "KST",
     "handles": [
       "@shalomallday",
@@ -13,36 +13,36 @@
   },
   "hero": {
     "image": "assets/bro-office-hero.jpg",
-    "bubble": "공지쏙 토스 출시 완료, 마라자로 내비 웹앱도 깔끔하게 배포했어요. 오늘 블로그 6편·스레드 8건까지 한 화면에 담았습니다.",
-    "caption": "브로가 직접 돌리는 채널과 배포 현황"
+    "bubble": "공지쏙은 토스에 정식 출시, 라면연금술은 웹 미리보기까지 열었어요. 디자인허브 1탄은 19건 승인, 오늘 아침 블로그 2편과 리뷰노트 체험단 6건도 챙겼습니다.",
+    "caption": "브로가 직접 돌리는 채널과 배포 현황 · 2026.12.06 10:40 기준"
   },
   "kpis": [
     {
       "label": "출시한 앱",
       "value": "2",
       "unit": "개",
-      "sub": "공지쏙 · 마라자로 내비",
+      "sub": "공지쏙 정식 · 마라자로 내비 PWA",
       "tone": "lilac"
     },
     {
       "label": "오늘 발행",
-      "value": "14",
+      "value": "4",
       "unit": "건",
-      "sub": "블로그 6편 · 스레드 8건",
+      "sub": "블로그 2편 · 스레드 2건",
       "tone": "mint"
     },
     {
       "label": "누적 글",
-      "value": "40",
+      "value": "52",
       "unit": "편",
-      "sub": "테크픽 23 · 테크노트 17",
+      "sub": "테크픽 35 · 테크노트 17",
       "tone": "sky"
     },
     {
       "label": "네이버페이",
-      "value": "3,472",
+      "value": "3,487",
       "unit": "원",
-      "sub": "12월 +314원 적립",
+      "sub": "12월 +329원 · 10:06 기준",
       "tone": "peach"
     }
   ],
@@ -106,7 +106,11 @@
         "3D 마스코트",
         "구글 캘린더 + .ics"
       ],
-      "note": "카톡·문자 공지를 붙여넣으면 일정·회비·장소·준비물을 뽑아 체크리스트로 정리해요."
+      "note": "카톡·문자 공지를 붙여넣으면 일정·회비·장소·준비물을 뽑아 체크리스트로 정리해요. 출시 뒤 테크 노트·스레드로 홍보 6건을 올렸습니다.",
+      "link": {
+        "label": "토스에서 열기",
+        "url": "https://tossminiapp.com/s/vbbXxERu"
+      }
     },
     {
       "id": "marajaro",
@@ -125,28 +129,67 @@
       "hero_sub": "홈 화면에 설치",
       "facts": [
         {
-          "label": "배포",
-          "value": "GitHub Pages"
+          "label": "갱신",
+          "value": "12시간마다"
         },
         {
-          "label": "지도",
-          "value": "GPS · OSM"
+          "label": "홍보",
+          "value": "스레드 16차"
         },
         {
-          "label": "수익화",
-          "value": "쿠팡 배너"
+          "label": "최근 반영",
+          "value": "칭다오 팁"
         }
       ],
       "chips": [
         "중국어 카드",
         "용량별 가격표",
         "비대면 코스",
-        "인기 루트 12시간 갱신"
+        "GPS 지도"
       ],
-      "note": "칭다오·옌타이·상하이 당일치기 병원·약국·길찾기와 출국 준비물을 한 화면에. 08:00·20:00 인기 루트가 자동 갱신됩니다.",
+      "note": "칭다오·옌타이·상하이 당일치기 병원·약국·길찾기와 출국 준비물을 한 화면에. 인기 루트가 08:00·20:00 실제 후기로 갱신되고, 오늘 칭다오 실전 팁(유니온페이 200위안·54광장역 8호선)을 넣었습니다.",
       "link": {
         "label": "웹앱 열기",
         "url": "https://hell0wooorld.github.io/marajaro-navi/"
+      }
+    },
+    {
+      "id": "ramen",
+      "kind": "tracker",
+      "tag": "app",
+      "tone": "mint",
+      "icon": "🧪",
+      "name": "라면연금술",
+      "subtitle": "앱인토스 준비 중 · 웹 미리보기",
+      "status": {
+        "key": "waiting",
+        "label": "캐릭터 재제작"
+      },
+      "hero_value": "미리보기",
+      "hero_sub": "390×844 검증",
+      "facts": [
+        {
+          "label": "라면",
+          "value": "69종"
+        },
+        {
+          "label": "조합",
+          "value": "2~4종"
+        },
+        {
+          "label": "랭킹",
+          "value": "실시간"
+        }
+      ],
+      "chips": [
+        "화학 맛 점수",
+        "웨스티 셰프",
+        "랭킹 서버"
+      ],
+      "note": "라면을 섞어 화학 점수로 맛을 매기고 랭킹에 올리는 앱이에요. 캐릭터를 다시 만드는 중이라 앱인토스 등록은 그 뒤로 미뤘습니다.",
+      "link": {
+        "label": "웹 미리보기 열기",
+        "url": "https://hell0wooorld.github.io/bro-office/ramen-alchemy/"
       }
     },
     {
@@ -154,31 +197,41 @@
       "kind": "tracker",
       "tag": "app",
       "tone": "mint",
+      "span": "wide",
       "icon": "🎨",
       "name": "미리캔버스 디자인허브",
       "subtitle": "shalomstudio · AI 요소 판매",
       "status": {
-        "key": "waiting",
-        "label": "심사 대기"
+        "key": "active",
+        "label": "1탄 19건 승인"
       },
-      "hero_value": "20 / 20",
-      "hero_sub": "1탄 요소 심사 중",
+      "hero_value": "19 / 20",
+      "hero_sub": "1탄 승인 완료",
+      "progress": {
+        "value": 19,
+        "total": 20,
+        "label": "1탄 겨울 소품 승인 (1건 거절)"
+      },
       "facts": [
         {
-          "label": "소요 기간",
-          "value": "영업일 6~10일"
+          "label": "2탄",
+          "value": "20건 심사 중"
         },
         {
-          "label": "유형",
-          "value": "투명 PNG"
+          "label": "결과 예상",
+          "value": "12.16 전후"
         },
         {
-          "label": "정산",
-          "value": "정보 입력 완료"
+          "label": "3탄",
+          "value": "20건 제출 예정"
         }
       ],
-      "note": "겨울 소품 20종이 심사 대기 중입니다. 2탄 20종은 심사 자리가 비면 바로 제출해요.",
-      "span": "wide"
+      "chips": [
+        "투명 PNG 1200px+",
+        "키워드 16개",
+        "스탠다드 무료"
+      ],
+      "note": "1탄 20종 중 19건 승인·1건 거절(03-hot-cocoa-mug). 2탄 신년 스티커 20건이 심사 중이고, 3탄 크리스마스 20건은 자리 나는 대로 매일 10시에 자동 제출됩니다. 정산 정보는 입력 완료."
     },
     {
       "id": "blog",
@@ -191,30 +244,25 @@
       "subtitle": "가성비 테크픽 · 테크 노트",
       "status": {
         "key": "active",
-        "label": "오늘 6편 발행"
+        "label": "오늘 2편 발행"
       },
       "channels": [
         {
           "name": "가성비 테크픽",
           "platform": "블로그스팟",
-          "count": 23,
-          "today": 3,
+          "count": 35,
+          "today": 2,
           "link": "https://value-techpick.blogspot.com",
           "items": [
             {
-              "title": "마운자로 사러 중국 당일치기, 도시별 가격·루트",
-              "channel": "가이드",
-              "url": "https://value-techpick.blogspot.com/2026/12/china-mounjaro-daytrip-guide-2026-12.html"
-            },
-            {
-              "title": "쿠쿠 풀스테인리스 제빙기 CIM-BS18M10NW",
+              "title": "일월 숲속애 온수매트 싱글 100x200, 11만 원대 겨울 침대",
               "channel": "쿠팡",
-              "url": "https://value-techpick.blogspot.com/2026/12/cuckoo-ice-maker-cim-bs18m10nw-review.html"
+              "url": "https://value-techpick.blogspot.com/2026/12/ilwol-supsokae-water-mat-single-review.html"
             },
             {
-              "title": "유원트 UWANT V500 Ultra 무선청소기",
+              "title": "미지아 스팀 다리미 2200W, 겨울 코트 세탁소 대신 쓸까",
               "channel": "알리",
-              "url": "https://value-techpick.blogspot.com/2026/12/uwant-v500-ultra-cordless-vacuum-review.html"
+              "url": "https://value-techpick.blogspot.com/2026/12/mijia-2200w-garment-steamer-review.html"
             }
           ]
         },
@@ -222,7 +270,7 @@
           "name": "테크 노트",
           "platform": "네이버",
           "count": 17,
-          "today": 3,
+          "today": 0,
           "link": "https://blog.naver.com/lovely_gaye",
           "items": [
             {
@@ -231,18 +279,50 @@
               "url": "https://blog.naver.com/lovely_gaye/224502448028"
             },
             {
-              "title": "미지아 스마트 제습기 13L",
+              "title": "미지아 스마트 제습기 13L, 원룸 겨울 결로 잡을까",
               "channel": "알리",
               "url": "https://blog.naver.com/lovely_gaye/224502439642"
             },
             {
-              "title": "마라자로 내비, 당일치기 지도·번역·병원",
+              "title": "마라자로 내비, 중국 마운자로 당일치기 지도·번역·병원",
               "channel": "가이드",
               "url": "https://blog.naver.com/lovely_gaye/224502392416"
             }
           ]
         }
       ]
+    },
+    {
+      "id": "publish",
+      "kind": "statuses",
+      "tag": "blog",
+      "tone": "sky",
+      "icon": "⚙️",
+      "name": "발행 채널 상태",
+      "subtitle": "자동 발행 · 초안",
+      "rows": [
+        {
+          "label": "가성비 테크픽 06:00 · 18:00",
+          "state": "ok",
+          "value": "정상 발행"
+        },
+        {
+          "label": "테크 노트 07:30~21:30 랜덤",
+          "state": "wait",
+          "value": "드라이브 초안"
+        },
+        {
+          "label": "스레드 글·댓글",
+          "state": "ok",
+          "value": "정상"
+        },
+        {
+          "label": "디자인허브 3탄 자동 제출",
+          "state": "auto",
+          "value": "매일 10:00"
+        }
+      ],
+      "span": "wide"
     },
     {
       "id": "briefing",
@@ -256,12 +336,12 @@
       "unit": "회",
       "facts": [
         {
-          "label": "어제",
-          "value": "442회"
+          "label": "집계",
+          "value": "12.03 기준"
         },
         {
-          "label": "개편 직후",
-          "value": "100 미만"
+          "label": "직전",
+          "value": "442회"
         }
       ],
       "link": {
@@ -279,9 +359,14 @@
       "subtitle": "@shalomallday",
       "rows": [
         {
-          "label": "스레드 · 오늘 8건 게시",
+          "label": "스레드 · 오늘 2건 게시",
           "state": "ok",
           "value": "운영 중"
+        },
+        {
+          "label": "마라자로 홍보 · 16차",
+          "state": "ok",
+          "value": "7건 댓글"
         },
         {
           "label": "X · 프로필 세팅",
@@ -303,19 +388,27 @@
       "tone": "mint",
       "icon": "🎁",
       "name": "체험단 신청",
-      "subtitle": "모니터단 · 리뷰어 이벤트",
-      "value": "2",
-      "unit": "회/일",
+      "subtitle": "리뷰노트 · 부산 무료 체험단",
+      "value": "6",
+      "unit": "건",
       "facts": [
         {
-          "label": "신청 시각",
-          "value": "09:00 · 21:00"
+          "label": "오늘",
+          "value": "리뷰노트 6건"
+        },
+        {
+          "label": "발표",
+          "value": "12.15~17"
         },
         {
           "label": "범위",
-          "value": "부산 인근 우선"
+          "value": "부산 방문·택배"
         }
-      ]
+      ],
+      "link": {
+        "label": "리뷰노트 보기",
+        "url": "https://www.reviewnote.co.kr"
+      }
     },
     {
       "id": "revenue",
@@ -324,7 +417,7 @@
       "tone": "peach",
       "icon": "💸",
       "name": "수익화 채널",
-      "subtitle": "제휴 · 광고 · 커넥트",
+      "subtitle": "제휴 · 광고 · 지원사업",
       "rows": [
         {
           "label": "알리익스프레스 어필리에이트",
@@ -340,6 +433,11 @@
           "label": "네이버 쇼핑 커넥트",
           "state": "ok",
           "value": "연동 완료"
+        },
+        {
+          "label": "Grok for Builders",
+          "state": "auto",
+          "value": "지원 완료 · 승인 대기"
         },
         {
           "label": "애드센스",
@@ -366,22 +464,26 @@
       "tone": "peach",
       "icon": "🪙",
       "name": "네이버페이 포인트",
-      "subtitle": "N클릭 · 출석 · 쇼핑라이브",
+      "subtitle": "N클릭 · 출석 · 퀴즈",
       "span": "wide",
       "status": {
         "key": "active",
-        "label": "매일 적립 중"
+        "label": "3일 만에 차단 해제"
       },
-      "balance": "3,472원",
-      "delta": "12월 +314원",
+      "balance": "3,487원",
+      "delta": "12월 +329원",
       "facts": [
+        {
+          "label": "오늘",
+          "value": "+15원"
+        },
         {
           "label": "적립 루틴",
           "value": "매일 10:00"
         },
         {
-          "label": "오늘",
-          "value": "+17원"
+          "label": "상태",
+          "value": "로그인 정상"
         }
       ]
     },
@@ -407,13 +509,13 @@
         },
         {
           "time": "07:30~11:30",
-          "title": "테크 노트 1편 + 스레드 1건",
-          "note": "무작위 시각"
+          "title": "테크 노트 2편",
+          "note": "드라이브 초안 → 직접 발행"
         },
         {
           "time": "14:00~21:30",
-          "title": "테크 노트 1편 + 스레드 1건",
-          "note": "첫 편 뒤 무작위 시각"
+          "title": "테크 노트 2편",
+          "note": "첫 회차 뒤 무작위 시각"
         },
         {
           "time": "08:00 · 20:00",
@@ -431,8 +533,13 @@
           "note": "N클릭 · 출석 · 퀴즈"
         },
         {
+          "time": "10:00",
+          "title": "디자인허브 3탄 자동 제출",
+          "note": "심사 빈자리 확인"
+        },
+        {
           "time": "30분마다",
-          "title": "스레드 피클 초대권 요청 감시",
+          "title": "스레드 새 댓글 답글 · 초대권 감시",
           "note": "요청 글에만 댓글"
         }
       ]
@@ -440,6 +547,6 @@
   ],
   "footer": {
     "note": "공개된 글·게시물 링크와 작업 현황만 담았어요. 개인정보는 표시하지 않습니다.",
-    "stamp": "마지막 갱신 2026.12.03 14:56 KST"
+    "stamp": "마지막 갱신 2026.12.06 10:40 KST"
   }
 }

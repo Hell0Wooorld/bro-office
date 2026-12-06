@@ -85,6 +85,7 @@
   @keyframes ping{0%{transform:scale(.6);opacity:.5}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
   .livebar .stamp{font-size:9.5px;color:#b0a8c6;font-weight:600;transition:color .2s ease}
   .livebar .stamp.upd{color:#1d8a71;font-weight:800}
+  .livebar .stamp.stale{color:#b4690e;font-weight:800}
   @media (prefers-reduced-motion: reduce){.dot::after{animation:none}}
 
   /* refresh */
@@ -533,11 +534,36 @@
     var d = new Date();
     return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
   }
-  function setStamp(text, ok) {
+  function setStamp(text, ok, stale) {
     var s = document.getElementById('live-stamp');
     if (!s) return;
     s.textContent = text;
     s.classList.toggle('upd', !!ok);
+    s.classList.toggle('stale', !!stale);
+  }
+
+  // data.json 의 meta.updated("2026.12.06 10:30")를 "35분 전"처럼 보여 준다.
+  var dataUpdated = '';
+  function ageText(stamp) {
+    if (!stamp) return '';
+    var m = String(stamp).match(/(\d{4})\.(\d{2})\.(\d{2})\s+(\d{2}):(\d{2})/);
+    if (!m) return '';
+    var then = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime();
+    var mins = Math.floor((Date.now() - then) / 60000);
+    if (!(mins >= 0)) return '';
+    if (mins < 2) return '방금 전';
+    if (mins < 60) return mins + '분 전';
+    if (mins < 1440) return Math.floor(mins / 60) + '시간 전';
+    return Math.floor(mins / 1440) + '일 전';
+  }
+  function isStale(stamp) { return ageText(stamp).indexOf('일 전') > -1; }
+  function shortStamp(stamp) {
+    var y = new Date().getFullYear();
+    return String(stamp || '-').replace(new RegExp('^' + y + '\\.'), '');
+  }
+  function dataLabel() {
+    var age = ageText(dataUpdated);
+    return '데이터 ' + shortStamp(dataUpdated) + (age ? ' · ' + age : '');
   }
 
   function applyFilter(id) {
@@ -557,7 +583,8 @@
     var meta = d.meta || {};
     document.getElementById('live-date').textContent = meta.live_date || '';
     document.title = '브로 오피스 · ' + (meta.live_date || '');
-    setStamp('업데이트 ' + (meta.updated || ''), false);
+    dataUpdated = meta.updated || '';
+    setStamp(dataLabel(), false, isStale(dataUpdated));
 
     var app = document.getElementById('app');
     app.textContent = '';
@@ -601,13 +628,18 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (txt) {
         var key = txt.length + ':' + txt.slice(0, 240);
-        if (opts.silent && key === lastKey) {
-          setStamp('최신 상태 · ' + hhmmss(), true);
+        var changed = key !== lastKey;
+        if (!changed) {
+          if (opts.user) {
+            setStamp('이미 최신 · ' + shortStamp(dataUpdated) + ' (' + hhmmss() + ' 확인)', !isStale(dataUpdated), isStale(dataUpdated));
+          } else if (opts.silent) {
+            setStamp('최신 상태 · ' + hhmmss(), true);
+          }
           return;
         }
         lastKey = key;
         paint(JSON.parse(txt));
-        if (opts.user) setStamp('방금 업데이트됨 · ' + hhmmss(), true);
+        if (opts.user) setStamp('새 현황 반영 · ' + shortStamp(dataUpdated) + ' (' + hhmmss() + ')', true);
         else if (opts.silent) setStamp('새 소식 반영 · ' + hhmmss(), true);
       })
       .catch(function (err) {
